@@ -1,0 +1,43 @@
+body{
+    background-color:#f4f6f9;
+}
+
+.navbar{
+    padding:15px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    border-top-left-radius:15px;
+    border-top-right-radius:15px;
+}
+
+.card-body{
+    display:flex;
+    flex-direction:column;
+}
+
+.card-title{
+    font-weight:bold;
+}
+
+.btn-primary{
+    margin-top:auto;
+    border-radius:25px;
+}
+
+h2{
+    font-weight:bold;
+}

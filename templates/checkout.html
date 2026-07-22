@@ -1,0 +1,180 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+                E-Commerce
+            </a>
+
+            <div class="ms-auto">
+
+                <a href="{% url 'cart' %}" class="btn btn-warning me-2">
+                    Back to Cart
+                </a>
+
+                <a href="{% url 'home' %}" class="btn btn-light">
+                    Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Checkout -->
+    <div class="container mt-5">
+
+        <h2 class="text-center text-primary mb-4">
+            Checkout
+        </h2>
+
+        <table class="table table-bordered table-hover align-middle text-center">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in cart_items %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+
+                        <img src="{{ item.product.image.url }}"
+                             width="80"
+                             height="80"
+                             class="rounded">
+
+                    </td>
+
+                    <td>
+
+                        {{ item.product.name }}
+
+                    </td>
+
+                    <td>
+
+                        ₹{{ item.product.price }}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.quantity }}
+
+                    </td>
+
+                    <td>
+
+                        ₹{{ item.subtotal }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <h5 class="text-danger">
+                            Your Cart is Empty
+                        </h5>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div class="row mt-4">
+
+            <div class="col-md-6">
+
+                <a href="{% url 'home' %}" class="btn btn-secondary btn-lg">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+            <div class="col-md-6 text-end">
+
+                <h3 class="mb-3 text-success">
+
+                    Grand Total : ₹{{ total }}
+
+                </h3>
+
+                <a href="{% url 'place_order' %}"
+                   class="btn btn-success btn-lg">
+
+                    Place Order
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+
+        <p class="mb-0">
+
+            © 2026 E-Commerce Store | Django Project
+
+        </p>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
